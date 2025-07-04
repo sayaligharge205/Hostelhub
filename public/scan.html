@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelHub - Entry/Exit</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #2196F3;
+            --dark-color: #333;
+            --light-color: #f4f4f4;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #45a049 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        #userInfo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        #statusBadge {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .home-btn {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+        }
+
+        .home-btn:hover {
+            transform: translateX(-3px);
+        }
+
+        .scan-content {
+            padding: 30px;
+        }
+
+        .options-section {
+            text-align: center;
+        }
+
+        .options-section h2 {
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .instruction-text {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .entry-btn, .exit-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .entry-btn {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .exit-btn {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .entry-btn:hover, .exit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-section {
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .form-section h2 {
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+
+        .submit-btn, .cancel-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .cancel-btn {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .submit-btn:hover, .cancel-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .success-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .success-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            animation: scaleIn 0.3s ease;
+        }
+
+        .success-content h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        .guard-instruction {
+            color: var(--dark-color);
+            font-weight: 500;
+            margin: 15px 0;
+        }
+
+        #successTime {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .done-btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 20px;
+        }
+
+        .done-btn:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .buttons-container {
+                flex-direction: column;
+            }
+
+            .entry-btn, .exit-btn {
+                width: 100%;
+            }
+
+            .scan-content {
+                padding: 20px;
+            }
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-overlay p {
+            color: white;
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+        
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        
+        .status-badge.status-inHostel {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        .status-badge.status-outHostel {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .status-badge.status-error {
+            background-color: #f39c12;
+            color: white;
+        }
+        
+        .status-message {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .status-message.in-hostel {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status-message.out-hostel {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        
+        .success-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .success-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        
+        .guard-instruction {
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 20px 0;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>HostelHub Entry/Exit</h1>
+            <div id="userInfo">
+                <span id="userName">Loading...</span>
+                <span id="statusBadge" class="status-badge">Status: Loading...</span>
+                <a href="/home.html" class="home-btn">
+                    <i class="fas fa-home"></i>
+                    Home
+                </a>
+            </div>
+        </div>
+        
+        <div class="scan-content">
+            <div id="optionsSection" class="options-section">
+                <h2>Hostel Entry/Exit</h2>
+                <p class="instruction-text">Please select an option based on your current status:</p>
+                <div class="buttons-container">
+                    <button id="entryBtn" class="entry-btn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Entry
+                    </button>
+                    <button id="exitBtn" class="exit-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Exit
+                    </button>
+                </div>
+                <p id="statusMessage" class="status-message"></p>
+            </div>
+            
+            <div id="entryFormSection" class="form-section hidden">
+                <h2>Entry Form</h2>
+                <form id="entryForm">
+                    <input type="hidden" name="type" value="entry">
+                    
+                    <div class="form-group">
+                        <label for="entryDestination">Where are you coming from?*</label>
+                        <input type="text" id="entryDestination" name="destination" required>
+                    </div>
+                    
+                    <div class="form-group" style="display: flex; gap: 15px;">
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-check"></i>
+                            Submit Entry
+                        </button>
+                        <button type="button" class="cancel-btn" id="cancelEntryBtn">
+                            <i class="fas fa-times"></i>
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <div id="exitFormSection" class="form-section hidden">
+                <h2>Exit Form</h2>
+                <form id="exitForm">
+                    <input type="hidden" name="type" value="exit">
+                    
+                    <div class="form-group">
+                        <label for="exitPurpose">Purpose of Exit*</label>
+                        <select id="exitPurpose" name="purpose" required>
+                            <option value="">Select Purpose</option>
+                            <option value="going_home">Going Home</option>
+                            <option value="long_trip">Long Trip (2+ days)</option>
+                            <option value="going_to_class">Going to Class</option>
+                            <option value="personal_outing">Personal Outing</option>
+                            <option value="college">College</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group" id="otherReasonContainer" style="display: none;">
+                        <label for="exitReason">Specify Reason*</label>
+                        <textarea id="exitReason" name="reason" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="destination">Destination*</label>
+                        <input type="text" id="destination" name="destination" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="expectedReturn">Expected Return Time*</label>
+                        <input type="datetime-local" id="expectedReturn" name="expected_return_time" required>
+                    </div>
+                    
+                    <div class="form-group" style="display: flex; gap: 15px;">
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-check"></i>
+                            Submit Exit
+                        </button>
+                        <button type="button" class="cancel-btn" id="cancelExitBtn">
+                            <i class="fas fa-times"></i>
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div id="successModal" class="success-modal hidden">
+            <div class="success-content">
+                <h2 id="successTitle">Success!</h2>
+                <p id="successMessage"></p>
+                <div id="showToGuard">
+                    <p class="guard-instruction">Show this screen to the guard</p>
+                    <div id="successTime"></div>
+                </div>
+                <button id="successDoneBtn" class="done-btn">
+                    <i class="fas fa-check"></i>
+                    Done
+                </button>
+            </div>
+        </div>
+        
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="loading-spinner"></div>
+            <p>Processing...</p>
+        </div>
+    </div>
+    
+    <script src="/js/scan.js"></script>
+</body>
+</html> 

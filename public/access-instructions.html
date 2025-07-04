@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelHub - Access Instructions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .section h2 {
+            color: #4CAF50;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+        .url-box {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 10px 0;
+            word-break: break-all;
+        }
+        .btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-block;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+        .qr {
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>HostelHub Access Instructions</h1>
+        
+        <div class="section">
+            <h2>Server Information</h2>
+            <p>The HostelHub server is currently running with the following information:</p>
+            <div class="url-box" id="serverInfo">Loading server information...</div>
+        </div>
+        
+        <div class="section">
+            <h2>Access From Mobile Devices</h2>
+            <p>To access HostelHub from your mobile device:</p>
+            <ol>
+                <li>Make sure your phone is connected to the same WiFi network as this server</li>
+                <li>Open your phone's browser</li>
+                <li>Enter the URL shown below in your browser:</li>
+            </ol>
+            <div class="url-box" id="mobileUrl">Loading URL...</div>
+        </div>
+        
+        <div class="section">
+            <h2>Scan QR Code</h2>
+            <p>Or scan this QR code with your phone camera:</p>
+            <div class="qr" id="qrCode">Loading QR code...</div>
+        </div>
+        
+        <div class="section">
+            <h2>Quick Links</h2>
+            <p>Click these links to access different parts of the application:</p>
+            <a href="/homepage.html" class="btn">Home Page</a>
+            <a href="/login.html" class="btn">Student Login</a>
+            <a href="/admin-login.html" class="btn">Admin Login</a>
+            <a href="/register.html" class="btn">Register Page</a>
+            <a href="/qr-code.html" class="btn">Entry/Exit QR Code</a>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get current URL to determine the server address dynamically
+            const currentUrl = window.location.href;
+            const baseUrl = currentUrl.substring(0, currentUrl.lastIndexOf('/'));
+            const serverUrl = baseUrl.substring(0, baseUrl.lastIndexOf('/'));
+            
+            // Update server info
+            document.getElementById('serverInfo').textContent = `Server URL: ${serverUrl}`;
+            
+            // Update mobile URL
+            document.getElementById('mobileUrl').textContent = `${serverUrl}/login.html`;
+            
+            // Update QR code
+            const qrCodeUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(serverUrl + '/login.html');
+            document.getElementById('qrCode').innerHTML = `<img src="${qrCodeUrl}" alt="Login QR Code" width="200" height="200">`;
+        });
+    </script>
+</body>
+</html> 

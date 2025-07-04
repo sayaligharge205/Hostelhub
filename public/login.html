@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelHub - Student Login</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+    <div class="admin-login-outer">
+        <div class="admin-login-card">
+            <h1 class="admin-header">Student Login</h1>
+            <form id="loginForm" autocomplete="on">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required autocomplete="username">
+                </div>
+                <div class="form-group password-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" name="password" required autocomplete="current-password">
+                        <button type="button" class="toggle-password" tabindex="-1" aria-label="Show or hide password">👁️</button>
+                    </div>
+                </div>
+                <div class="form-group remember-group">
+                    <input type="checkbox" id="rememberMe" name="rememberMe">
+                    <label for="rememberMe" class="remember-label">Remember me</label>
+                </div>
+                <div class="form-group">
+                    <button type="submit" id="loginBtn">Login</button>
+                </div>
+            </form>
+            <div id="message" class="login-message"></div>
+            <p class="register-link">
+                Don't have an account? <a href="/register.html">Register here</a>
+            </p>
+            <a href="/homepage.html" class="back-link">Back to Home</a>
+        </div>
+    </div>
+    <script>
+    // Show/hide password toggle
+    document.addEventListener('DOMContentLoaded', function() {
+        const toggleBtn = document.querySelector('.toggle-password');
+        const passwordInput = document.getElementById('password');
+        toggleBtn.addEventListener('click', function() {
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleBtn.textContent = '🙈';
+            } else {
+                passwordInput.type = 'password';
+                toggleBtn.textContent = '👁️';
+            }
+        });
+    });
+    </script>
+    <script src="/js/login.js"></script>
+</body>
+</html> 

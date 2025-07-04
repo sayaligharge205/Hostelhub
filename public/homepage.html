@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelHub - Home</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2ecc71;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+            --gradient-primary: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            --gradient-secondary: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .top-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .top-header.scrolled {
+            padding: 10px 5%;
+            background-color: white;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .login-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .login-btn {
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .student-btn {
+            background: var(--gradient-primary);
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+        }
+
+        .admin-btn {
+            background: var(--gradient-secondary);
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.95) 0%, rgba(52, 152, 219, 0.95) 100%),
+                        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            background: linear-gradient(to top, #fff 0%, transparent 100%);
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 1s ease, glow 3s ease-in-out infinite;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease 0.3s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .features {
+            padding: 100px 5%;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            position: relative;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px) rotateX(5deg);
+        }
+
+        .feature-card::before {
+            height: 5px;
+            background: var(--gradient-primary);
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.2));
+        }
+
+        .feature-card h3 {
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .feature-card p {
+            margin-bottom: 15px;
+        }
+
+        .visual-tour {
+            padding: 80px 5%;
+            background-color: #f8f9fa;
+            text-align: center;
+        }
+
+        .tour-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .tour-card {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: var(--transition);
+            background: #fff;
+        }
+
+        .tour-card:hover {
+            transform: translateY(-15px) rotateX(5deg);
+        }
+
+        .thumbnail-container {
+            position: relative;
+            padding-top: 56.25%; /* 16:9 aspect ratio */
+            cursor: pointer;
+            background: #f0f0f0;
+            overflow: hidden;
+        }
+
+        .thumbnail-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .thumbnail-container:hover img {
+            transform: scale(1.1);
+        }
+
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-primary);
+            box-shadow: 0 4px 20px rgba(46, 204, 113, 0.4);
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.8);
+            transition: var(--transition);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .play-icon i {
+            color: white;
+            font-size: 24px;
+            margin-left: 4px;
+        }
+
+        .thumbnail-container:hover .play-icon {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .thumbnail-title {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            font-weight: 600;
+            text-align: left;
+            font-size: 1.1rem;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: var(--transition);
+            letter-spacing: 0.5px;
+        }
+
+        .thumbnail-container:hover .thumbnail-title {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Add overlay effect */
+        .thumbnail-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .thumbnail-container:hover::after {
+            opacity: 1;
+        }
+
+        .video-card-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .video-card {
+            border-radius: var(--border-radius);
+            background: white;
+            overflow: hidden;
+            animation: fadeIn 0.3s ease, floatIn 0.5s ease;
+        }
+
+        .video-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gradient-primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.8rem;
+            opacity: 0.9;
+            transition: var(--transition);
+        }
+
+        .video-close:hover {
+            opacity: 1;
+            transform: rotate(180deg);
+        }
+
+        .video-nav {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+
+        .video-nav button {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+        }
+
+        .video-nav button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .video-nav button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+
+        .footer {
+            background: var(--dark-color);
+            color: var(--light-color);
+            padding: 40px 5%;
+            text-align: center;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-primary);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .footer-section p {
+            margin-bottom: 15px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--gradient-primary);
+            transform: translateY(-5px) rotate(360deg);
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatIn {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+                text-align: center;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+                text-align: center;
+                padding: 0 20px;
+            }
+            
+            .feature-card {
+                margin-bottom: 30px;
+            }
+            
+            .login-buttons {
+                flex-direction: column;
+            }
+            
+            .tour-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .theme-switcher {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 16px;
+        }
+        .theme-toggle {
+            width: 40px;
+            height: 22px;
+            border-radius: 12px;
+            background: #ddd;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .theme-toggle.active {
+            background: #4CAF50;
+        }
+        .theme-toggle .toggle-dot {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #fff;
+            transition: left 0.3s;
+        }
+        .theme-toggle.active .toggle-dot {
+            left: 21px;
+        }
+        .date-widget {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            font-size: 1.05rem;
+            color: #2196F3;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .quote-section {
+            margin: 18px 0 0 0;
+            padding: 16px 20px;
+            background: linear-gradient(90deg, #e0f7fa 60%, #f1f8e9 100%);
+            border-radius: 10px;
+            font-style: italic;
+            color: #388e3c;
+            font-size: 1.08rem;
+            box-shadow: 0 2px 8px rgba(76,175,80,0.07);
+            text-align: center;
+            animation: fadeIn 1.2s;
+        }
+        .section-divider {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #e0f7fa 0%, #f1f8e9 100%);
+            margin: 40px 0 30px 0;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-header">
+        <div class="logo"><i class="fas fa-home"></i> HostelHub</div>
+        <div class="login-buttons">
+            <a href="/login.html" class="login-btn student-btn"><i class="fas fa-user-graduate"></i> Student Login</a>
+            <a href="/admin-login.html" class="login-btn admin-btn"><i class="fas fa-user-shield"></i> Admin Login</a>
+            <div class="theme-switcher">
+                <span title="Switch theme">🌙</span>
+                <div class="theme-toggle" id="themeToggle"><div class="toggle-dot"></div></div>
+            </div>
+        </div>
+    </div>
+    <section class="hero">
+        <div class="date-widget" id="dateWidget"></div>
+        <h1>Welcome to HostelHub</h1>
+        <p>Your all-in-one solution for modern hostel management.<br>Seamlessly manage your stay, connect with roommates, and stay updated with the latest notices and events.</p>
+        <div class="quote-section" id="quoteSection">Loading motivation...</div>
+    </section>
+    <hr class="section-divider">
+    <section class="features">
+        <div class="feature-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 32px;">
+            <div class="feature-card animated-fadein">
+                <i class="fas fa-user-plus"></i>
+                <h3>Easy Registration</h3>
+                <p>Sign up and manage your hostel profile with just a few clicks.</p>
+            </div>
+            <div class="feature-card animated-fadein">
+                <i class="fas fa-qrcode"></i>
+                <h3>QR Entry/Exit</h3>
+                <p>Scan QR codes for secure and quick hostel entry and exit.</p>
+            </div>
+            <div class="feature-card animated-fadein">
+                <i class="fas fa-bullhorn"></i>
+                <h3>Notice Board</h3>
+                <p>Stay updated with important announcements and events.</p>
+            </div>
+            <div class="feature-card animated-fadein">
+                <i class="fas fa-users"></i>
+                <h3>Roommate Finder</h3>
+                <p>Find compatible roommates based on your preferences.</p>
+            </div>
+            <div class="feature-card animated-fadein">
+                <i class="fas fa-tools"></i>
+                <h3>Complaints & Feedback</h3>
+                <p>Register complaints and provide feedback for better services.</p>
+            </div>
+        </div>
+    </section>
+    <hr class="section-divider">
+    <section class="visual-tour">
+        <h2>Virtual Hostel Tour</h2>
+        <p>Take a virtual tour of our hostel facilities</p>
+        <div class="tour-cards">
+            <div class="tour-card animated-fadein">
+                <div class="thumbnail-container" data-video="WKurq1GYCHU">
+                    <img src="https://img.youtube.com/vi/WKurq1GYCHU/maxresdefault.jpg" alt="Common Areas">
+                    <span class="play-icon"><i class="fas fa-play"></i></span>
+                </div>
+                <div class="tour-title">Common Areas</div>
+            </div>
+            <div class="tour-card animated-fadein">
+                <div class="thumbnail-container" data-video="sjF3_VIu-gI">
+                    <img src="https://img.youtube.com/vi/sjF3_VIu-gI/maxresdefault.jpg" alt="Student Rooms">
+                    <span class="play-icon"><i class="fas fa-play"></i></span>
+                </div>
+                <div class="tour-title">Student Rooms</div>
+            </div>
+            <div class="tour-card animated-fadein">
+                <div class="thumbnail-container" data-video="WELNII2gIq8">
+                    <img src="https://img.youtube.com/vi/WELNII2gIq8/maxresdefault.jpg" alt="Facilities">
+                    <span class="play-icon"><i class="fas fa-play"></i></span>
+                </div>
+                <div class="tour-title">Facilities</div>
+            </div>
+            <div class="tour-card animated-fadein">
+                <div class="thumbnail-container" data-video="o26RJSVJefo">
+                    <img src="https://img.youtube.com/vi/o26RJSVJefo/maxresdefault.jpg" alt="Security">
+                    <span class="play-icon"><i class="fas fa-play"></i></span>
+                </div>
+                <div class="tour-title">Security</div>
+            </div>
+            <div class="tour-card animated-fadein">
+                <div class="thumbnail-container" data-video="NltcK698eYY">
+                    <img src="https://img.youtube.com/vi/NltcK698eYY/maxresdefault.jpg" alt="Dining">
+                    <span class="play-icon"><i class="fas fa-play"></i></span>
+                </div>
+                <div class="tour-title">Dining</div>
+            </div>
+            <div class="tour-card animated-fadein">
+                <div class="thumbnail-container" data-video="8EfKdTyVroo">
+                    <img src="https://img.youtube.com/vi/8EfKdTyVroo/maxresdefault.jpg" alt="Recreation">
+                    <span class="play-icon"><i class="fas fa-play"></i></span>
+                </div>
+                <div class="tour-title">Recreation</div>
+            </div>
+        </div>
+    </section>
+    <hr class="section-divider">
+    <footer style="text-align:center; padding: 40px 0 20px 0; color: #888; font-size: 1rem;">
+        &copy; 2024 HostelHub. All rights reserved.
+    </footer>
+    <div id="videoOverlay" class="video-card-overlay">
+        <div class="video-card">
+            <button class="video-close" id="closeVideo">&times;</button>
+            <div class="video-container">
+                <iframe id="videoFrame" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <div class="video-nav">
+                <button id="prevVideo" disabled>
+                    <i class="fas fa-arrow-left"></i>
+                    Previous
+                </button>
+                <button id="nextVideo">
+                    Next
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <script>
+    // Date widget
+    document.addEventListener('DOMContentLoaded', function() {
+        const dateWidget = document.getElementById('dateWidget');
+        if(dateWidget) {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            dateWidget.textContent = 'Today: ' + now.toLocaleDateString(undefined, options);
+        }
+        // Motivational quotes
+        const quotes = [
+            "Success is not the key to happiness. Happiness is the key to success.",
+            "The future depends on what you do today.",
+            "Believe you can and you're halfway there.",
+            "Opportunities don't happen, you create them.",
+            "Don't watch the clock; do what it does. Keep going.",
+            "Great things never come from comfort zones.",
+            "Push yourself, because no one else is going to do it for you."
+        ];
+        const quoteSection = document.getElementById('quoteSection');
+        if(quoteSection) {
+            quoteSection.textContent = quotes[Math.floor(Math.random() * quotes.length)];
+        }
+        // Theme switcher
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', function() {
+            document.body.classList.toggle('dark-theme');
+            themeToggle.classList.toggle('active');
+        });
+    });
+    // Video tour functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const videos = [
+            {id: 'WKurq1GYCHU', title: 'Hostel Common Areas'},
+            {id: 'sjF3_VIu-gI', title: 'Student Rooms'},
+            {id: 'WELNII2gIq8', title: 'Hostel Facilities'},
+            {id: 'o26RJSVJefo', title: 'Hostel Security'},
+            {id: 'NltcK698eYY', title: 'Hostel Dining'},
+            {id: '8EfKdTyVroo', title: 'Hostel Recreation'}
+        ];
+        
+        const videoOverlay = document.getElementById('videoOverlay');
+        const videoFrame = document.getElementById('videoFrame');
+        const closeVideo = document.getElementById('closeVideo');
+        const thumbnails = document.querySelectorAll('.thumbnail-container');
+        const prevVideo = document.getElementById('prevVideo');
+        const nextVideo = document.getElementById('nextVideo');
+        
+        let currentVideoIndex = 0;
+        
+        function loadVideo(index) {
+            currentVideoIndex = index;
+            // Update video URL with additional parameters for controls and reduced volume
+            videoFrame.src = `https://www.youtube.com/embed/${videos[index].id}?autoplay=1&controls=1&mute=1&volume=25&rel=0&modestbranding=1`;
+            
+            prevVideo.disabled = index === 0;
+            nextVideo.disabled = index === videos.length - 1;
+        }
+        
+        thumbnails.forEach((thumbnail, index) => {
+            thumbnail.addEventListener('click', function() {
+                videoOverlay.style.display = 'flex';
+                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+                loadVideo(index);
+            });
+        });
+        
+        closeVideo.addEventListener('click', function() {
+            videoOverlay.style.display = 'none';
+            document.body.style.overflow = ''; // Restore scrolling
+            videoFrame.src = '';
+        });
+        
+        // Update video container styles
+        const videoContainer = document.querySelector('.video-container');
+        videoContainer.style.position = 'relative';
+        videoContainer.style.paddingBottom = '56.25%'; // 16:9 aspect ratio
+        videoContainer.style.height = '0';
+        videoContainer.style.overflow = 'hidden';
+        
+        // Update iframe styles
+        videoFrame.style.position = 'absolute';
+        videoFrame.style.top = '0';
+        videoFrame.style.left = '0';
+        videoFrame.style.width = '100%';
+        videoFrame.style.height = '100%';
+        videoFrame.style.border = 'none';
+        
+        prevVideo.addEventListener('click', function() {
+            if (currentVideoIndex > 0) {
+                loadVideo(currentVideoIndex - 1);
+            }
+        });
+        
+        nextVideo.addEventListener('click', function() {
+            if (currentVideoIndex < videos.length - 1) {
+                loadVideo(currentVideoIndex + 1);
+            }
+        });
+        
+        videoOverlay.addEventListener('click', function(e) {
+            if (e.target === videoOverlay) {
+                videoOverlay.style.display = 'none';
+                videoFrame.src = '';
+            }
+        });
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && videoOverlay.style.display === 'flex') {
+                videoOverlay.style.display = 'none';
+                videoFrame.src = '';
+            }
+        });
+    });
+    </script>
+</body>
+</html> 

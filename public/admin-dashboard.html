@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelHub - Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.0.19/dist/sweetalert2.min.css">
+    <style>
+        /* Admin dashboard styles */
+        .admin-header {
+            background-color: #2196F3;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .admin-header h1 {
+            margin: 0;
+            padding: 0;
+            border: none;
+            font-size: 1.5rem;
+        }
+        
+        .admin-nav {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .nav-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+        }
+        
+        .nav-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .dashboard-container {
+            padding: 20px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section-header h2 {
+            margin: 0;
+            color: #2196F3;
+        }
+        
+        .section-header .controls {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .control-btn {
+            background-color: #f0f0f0;
+            color: #333;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .control-btn:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .status-inHostel {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status-outHostel {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-reviewing {
+            background-color: #cce5ff;
+            color: #004085;
+        }
+        
+        .status-resolved {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status-rejected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .action-btn {
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: none;
+            background-color: #e0e0e0;
+            cursor: pointer;
+        }
+        
+        .action-btn:hover {
+            background-color: #d0d0d0;
+        }
+        
+        .tab-container {
+            margin-bottom: 20px;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            border-bottom: none;
+            border-radius: 4px 4px 0 0;
+            cursor: pointer;
+        }
+        
+        .tab.active {
+            background-color: #2196F3;
+            color: white;
+            border-color: #2196F3;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .search-box {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .search-btn {
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .search-btn:hover {
+            background-color: #0b7dda;
+        }
+        
+        .logout-btn {
+            background-color: #dc3545;
+        }
+        
+        .logout-btn:hover {
+            background-color: #c82333;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        
+        .modal-content {
+            background-color: #fff;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 5px;
+            width: 60%;
+            max-width: 600px;
+        }
+        
+        .close-modal {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close-modal:hover {
+            color: #000;
+        }
+        
+        .modal-header {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        /* Add styles for the global search in header */
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: #2196F3;
+            color: white;
+        }
+        
+        .admin-search {
+            display: flex;
+            flex: 1;
+            max-width: 400px;
+            margin: 0 20px;
+        }
+        
+        .admin-search input {
+            flex: 1;
+            padding: 10px -10px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+        }
+        
+        input, select, textarea {
+            /* width: 100%; */
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .admin-search .search-btn {
+            border-radius: 0 4px 4px 0;
+            margin-left: 0;
+            padding: 8px 12px;
+        }
+        
+        @media (max-width: 768px) {
+            .admin-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .admin-search {
+                width: 100%;
+                max-width: 100%;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="admin-header">
+        <h1>HostelHub Admin Dashboard</h1>
+        <div class="admin-search">
+            <input type="text" id="global-search" placeholder="Search across all tabs...">
+            <button id="global-search-btn" class="search-btn"><i class="fa fa-search"></i></button>
+        </div>
+        <div class="admin-nav">
+            <span id="adminName">Admin</span>
+            <a href="/homepage.html" class="nav-btn">Home</a>
+            <a href="/admin-logout.html" class="nav-btn logout-btn">Logout</a>
+        </div>
+    </header>
+    
+    <div class="dashboard-container">
+        <div class="tab-container">
+            <div class="tabs">
+                <div class="tab active" data-tab="students">Students</div>
+                <div class="tab" data-tab="logs">Entry/Exit Logs</div>
+                <div class="tab" data-tab="complaints">Complaints</div>
+                <div class="tab" data-tab="locations">Nearby Locations</div>
+                <div class="tab" data-tab="feedback">Student Feedback</div>
+                <div class="tab" data-tab="notices">Notices</div>
+            </div>
+            
+            <div id="students-tab" class="tab-content active">
+                <div class="section-header">
+                    <h2>Student Management</h2>
+                    <div class="controls">
+                        <button id="toggle-search-btn" class="control-btn"><i class="fa fa-search"></i> Search</button>
+                        <button id="refresh-students" class="control-btn">Refresh</button>
+                    </div>
+                </div>
+                
+                <div class="student-search-section" style="display: none;">
+                    <h3>Search Students</h3>
+                    <div class="advanced-search-container">
+                        <div class="search-row">
+                            <div class="search-field">
+                                <label for="student-name-search">Name</label>
+                                <input type="text" id="student-name-search" placeholder="Search by name">
+                            </div>
+                            <div class="search-field">
+                                <label for="student-email-search">Email</label>
+                                <input type="text" id="student-email-search" placeholder="Search by email">
+                            </div>
+                            <div class="search-field">
+                                <label for="student-gr-search">GR Number</label>
+                                <input type="text" id="student-gr-search" placeholder="Search by GR number">
+                            </div>
+                        </div>
+                        <div class="search-row">
+                            <div class="search-field">
+                                <label for="student-course-search">Course</label>
+                                <select id="student-course-search">
+                                    <option value="">All Courses</option>
+                                    <option value="BE">BE</option>
+                                    <option value="BTech">BTech</option>
+                                    <option value="ME">ME</option>
+                                    <option value="MTech">MTech</option>
+                                    <option value="BCA">BCA</option>
+                                    <option value="MCA">MCA</option>
+                                </select>
+                            </div>
+                            <div class="search-field">
+                                <label for="student-year-search">Year</label>
+                                <select id="student-year-search">
+                                    <option value="">All Years</option>
+                                    <option value="1">First Year</option>
+                                    <option value="2">Second Year</option>
+                                    <option value="3">Third Year</option>
+                                    <option value="4">Fourth Year</option>
+                                </select>
+                            </div>
+                            <div class="search-field">
+                                <label for="student-status-search">Status</label>
+                                <select id="student-status-search">
+                                    <option value="">All Statuses</option>
+                                    <option value="inHostel">In Hostel</option>
+                                    <option value="outHostel">Out of Hostel</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="search-row">
+                            <button id="search-students-btn" class="search-btn">Search</button>
+                            <button id="clear-students-search-btn" class="clear-btn">Clear Filters</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>GR Number</th>
+                                <th>Course/Branch</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="students-table-body">
+                            <tr>
+                                <td colspan="8" class="loading-data">Loading student data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="logs-tab">
+                <div class="section-header">
+                    <h2>Entry/Exit Logs</h2>
+                    <div class="controls">
+                        <button class="control-btn" id="refresh-logs">Refresh</button>
+                    </div>
+                </div>
+                
+                <div class="search-box">
+                    <input type="text" id="log-search" placeholder="Search by student name or ID...">
+                    <button class="search-btn" id="search-logs-btn">Search</button>
+                </div>
+                
+                <div class="table-container">
+                    <table id="logs-table">
+                        <thead>
+                            <tr>
+                                <th>Log ID</th>
+                                <th>Student</th>
+                                <th>Type</th>
+                                <th>Timestamp</th>
+                                <th>Reason</th>
+                                <th>Destination</th>
+                                <th>Expected Return</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logs-table-body">
+                            <tr>
+                                <td colspan="7" class="loading-data">Loading log data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="complaints-tab">
+                <div class="section-header">
+                    <h2>Student Complaints</h2>
+                    <div class="controls">
+                        <button class="control-btn" id="refresh-complaints">Refresh</button>
+                    </div>
+                </div>
+                
+                <div class="search-box">
+                    <input type="text" id="complaint-search" placeholder="Search by student name, ID, or subject...">
+                    <button class="search-btn" id="search-complaints-btn">Search</button>
+                </div>
+                
+                <div class="table-container">
+                    <table id="complaints-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Student</th>
+                                <th>Subject</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="complaints-table-body">
+                            <tr>
+                                <td colspan="6" class="loading-data">Loading complaint data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="locations-tab">
+                <div class="section-header">
+                    <h2>Nearby Locations</h2>
+                    <div class="controls">
+                        <button class="control-btn" id="add-location-btn">Add New Location</button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="locations-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Location Name</th>
+                                <th>Category</th>
+                                <th>Google Maps Link</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="locations-table-body">
+                            <tr>
+                                <td colspan="5" class="loading-data">Loading locations data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="feedback-tab">
+                <div class="section-header">
+                    <h2>Student Feedback</h2>
+                    <div class="controls">
+                        <button class="control-btn" id="refresh-feedback">Refresh</button>
+                    </div>
+                </div>
+                
+                <div class="search-box">
+                    <input type="text" id="feedback-search" placeholder="Search by student name, ID, or feedback content...">
+                    <button class="search-btn" id="search-feedback-btn">Search</button>
+                </div>
+                
+                <div class="filter-container">
+                    <div class="filter-group">
+                        <label for="feedback-category-filter">Category:</label>
+                        <select id="feedback-category-filter">
+                            <option value="">All Categories</option>
+                            <option value="hostel_facilities">Hostel Facilities</option>
+                            <option value="food_quality">Food Quality</option>
+                            <option value="staff_behavior">Staff Behavior</option>
+                            <option value="cleanliness">Cleanliness</option>
+                            <option value="safety">Safety & Security</option>
+                            <option value="overall">Overall Experience</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="feedback-rating-filter">Rating:</label>
+                        <select id="feedback-rating-filter">
+                            <option value="">All Ratings</option>
+                            <option value="5">5 Stars</option>
+                            <option value="4">4 Stars</option>
+                            <option value="3">3 Stars</option>
+                            <option value="2">2 Stars</option>
+                            <option value="1">1 Star</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="feedback-status-filter">Status:</label>
+                        <select id="feedback-status-filter">
+                            <option value="">All Statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="reviewed">Reviewed</option>
+                            <option value="addressed">Addressed</option>
+                        </select>
+                    </div>
+                    
+                    <button class="control-btn" id="apply-feedback-filters">Apply Filters</button>
+                    <button class="control-btn" id="clear-feedback-filters">Clear Filters</button>
+                </div>
+                
+                <div class="table-container">
+                    <table id="feedback-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Student</th>
+                                <th>Category</th>
+                                <th>Rating</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="feedback-table-body">
+                            <tr>
+                                <td colspan="7" class="loading-data">Loading feedback data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="notices-tab">
+                <div class="section-header">
+                    <h2>Notice Management</h2>
+                    <div class="controls">
+                        <button class="control-btn" id="add-notice-btn">Add New Notice</button>
+                        <button class="control-btn" id="refresh-notices">Refresh</button>
+                    </div>
+                </div>
+                
+                <div class="search-box">
+                    <input type="text" id="notice-search" placeholder="Search by notice title or content...">
+                    <button class="search-btn" id="search-notices-btn">Search</button>
+                </div>
+                
+                <div class="filter-container">
+                    <div class="filter-group">
+                        <label for="notice-status-filter">Status:</label>
+                        <select id="notice-status-filter">
+                            <option value="">All Statuses</option>
+                            <option value="1">Active</option>
+                            <option value="0">Inactive</option>
+                        </select>
+                    </div>
+                    
+                    <button class="control-btn" id="apply-notice-filters">Apply Filters</button>
+                    <button class="control-btn" id="clear-notice-filters">Clear Filters</button>
+                </div>
+                
+                <div class="table-container">
+                    <table id="notices-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Status</th>
+                                <th>Has Image</th>
+                                <th>Date Published</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="notices-table-body">
+                            <tr>
+                                <td colspan="6" class="loading-data">Loading notices data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Location Modal -->
+    <div id="locationModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal location-close">&times;</span>
+            <div class="modal-header">
+                <h2 id="locationModalTitle">Add New Location</h2>
+            </div>
+            <form id="locationForm">
+                <input type="hidden" id="locationId">
+                <div class="form-group">
+                    <label for="locationName">Location Name</label>
+                    <input type="text" id="locationName" name="locationName" required placeholder="e.g., Central Hospital">
+                </div>
+                <div class="form-group">
+                    <label for="locationType">Category</label>
+                    <select id="locationType" name="locationType" required>
+                        <option value="">Select Category</option>
+                        <option value="hospital">Hospital</option>
+                        <option value="cafe">Cafe</option>
+                        <option value="restaurant">Restaurant</option>
+                        <option value="medical">Medical Store</option>
+                        <option value="market">Market/Bazaar</option>
+                        <option value="laundry">Laundry</option>
+                        <option value="library">Library</option>
+                        <option value="gym">Gym</option>
+                        <option value="park">Park</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="locationLink">Google Maps Link</label>
+                    <input type="url" id="locationLink" name="locationLink" required placeholder="https://maps.app.goo.gl/...">
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="search-btn">Save Location</button>
+                </div>
+            </form>
+            <div id="locationMessage"></div>
+        </div>
+    </div>
+    
+    <!-- Complaint Response Modal -->
+    <div id="complaintModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2>Respond to Complaint</h2>
+            </div>
+            <div id="complaintDetails"></div>
+            <form id="complaintResponseForm">
+                <input type="hidden" id="complaintId">
+                <div class="form-group">
+                    <label for="complaintStatus">Update Status</label>
+                    <select id="complaintStatus" name="status" required>
+                        <option value="pending">Pending</option>
+                        <option value="reviewing">Reviewing</option>
+                        <option value="resolved">Resolved</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="adminResponse">Response</label>
+                    <textarea id="adminResponse" name="adminResponse" rows="5" required></textarea>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="search-btn">Submit Response</button>
+                </div>
+            </form>
+            <div id="responseMessage"></div>
+        </div>
+    </div>
+    
+    <!-- Feedback Response Modal -->
+    <div id="feedbackModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal feedback-close">&times;</span>
+            <div class="modal-header">
+                <h2>Respond to Feedback</h2>
+            </div>
+            <div id="feedbackDetails"></div>
+            <form id="feedbackResponseForm">
+                <input type="hidden" id="feedbackId">
+                <div class="form-group">
+                    <label for="feedbackStatus">Update Status</label>
+                    <select id="feedbackStatus" name="status" required>
+                        <option value="pending">Pending</option>
+                        <option value="reviewed">Reviewed</option>
+                        <option value="addressed">Addressed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="feedbackAdminResponse">Response</label>
+                    <textarea id="feedbackAdminResponse" name="adminResponse" rows="5" required></textarea>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="search-btn">Submit Response</button>
+                </div>
+            </form>
+            <div id="feedbackResponseMessage"></div>
+        </div>
+    </div>
+    
+    <!-- Notice Modal -->
+    <div id="noticeModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal notice-close">&times;</span>
+            <div class="modal-header">
+                <h2 id="noticeModalTitle">Add New Notice</h2>
+            </div>
+            <form id="noticeForm" enctype="multipart/form-data">
+                <input type="hidden" id="editNoticeId" value="">
+                <div class="form-group">
+                    <label for="noticeTitle">Notice Title*</label>
+                    <input type="text" id="noticeTitle" name="title" required placeholder="Enter notice title">
+                </div>
+                <div class="form-group">
+                    <label for="noticeContent">Notice Content*</label>
+                    <textarea id="noticeContent" name="content" rows="8" required placeholder="Enter notice content"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="noticeImage">Image (Optional)</label>
+                    <input type="file" id="noticeImage" name="image" accept="image/jpeg,image/png,image/gif,image/jpg,image/webp">
+                    <small class="help-text">Supported formats: JPEG, PNG, GIF, WebP (Max: 5MB)</small>
+                    <div id="currentImageContainer" style="display: none; margin-top: 10px;">
+                        <p>Current Image:</p>
+                        <img id="currentImage" src="" alt="Current Notice Image" style="max-width: 300px; max-height: 300px; border: 1px solid #ddd; border-radius: 4px;">
+                        <button type="button" id="removeImageBtn" class="btn btn-sm btn-danger" style="display:none; margin-top: 5px;">Remove Image</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="noticeStatus">Status</label>
+                    <select id="noticeStatus" name="status" required>
+                        <option value="1">Active</option>
+                        <option value="0">Inactive</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <button type="button" id="saveNoticeBtn" class="search-btn">Save Notice</button>
+                </div>
+            </form>
+            <div id="noticeMessage"></div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.0.19/dist/sweetalert2.all.min.js"></script>
+    <script src="/js/admin-dashboard.js"></script>
+</body>
+</html> 

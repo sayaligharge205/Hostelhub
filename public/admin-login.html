@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelHub - Admin Login</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <style>
+        /* Additional admin styles */
+        .admin-login-container {
+            max-width: 500px;
+        }
+        
+        .admin-header {
+            color: #2196F3;
+            border-bottom-color: #2196F3;
+        }
+        
+        .admin-btn {
+            background-color: #2196F3;
+        }
+        
+        .admin-btn:hover {
+            background-color: #0b7dda;
+        }
+        
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            text-decoration: none;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-login-outer">
+        <div class="admin-login-card">
+            <h1 class="admin-header">Admin Login</h1>
+            <form id="adminLoginForm" autocomplete="on">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required autocomplete="username">
+                </div>
+                <div class="form-group password-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" name="password" required autocomplete="current-password">
+                        <button type="button" class="toggle-password" tabindex="-1" aria-label="Show or hide password">👁️</button>
+                    </div>
+                </div>
+                <div class="form-group remember-group">
+                    <input type="checkbox" id="rememberMe" name="rememberMe">
+                    <label for="rememberMe" class="remember-label">Remember me</label>
+                </div>
+                <div class="form-group">
+                    <button type="submit" id="adminLoginBtn" class="admin-btn">Login as Administrator</button>
+                </div>
+            </form>
+            <div id="message" class="login-message"></div>
+            <a href="/homepage.html" class="back-link">Back to Home</a>
+        </div>
+    </div>
+    <script>
+    // Show/hide password toggle
+    document.addEventListener('DOMContentLoaded', function() {
+        const toggleBtn = document.querySelector('.toggle-password');
+        const passwordInput = document.getElementById('password');
+        toggleBtn.addEventListener('click', function() {
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleBtn.textContent = '🙈';
+            } else {
+                passwordInput.type = 'password';
+                toggleBtn.textContent = '👁️';
+            }
+        });
+    });
+    </script>
+    <script src="/js/admin-login.js"></script>
+</body>
+</html> 

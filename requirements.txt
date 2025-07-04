@@ -1,0 +1,45 @@
+# Software Requirements
+
+## Development Environment
+- Integrated Development Environment: Visual Studio Code / WebStorm / Any modern code editor
+- Version Control: Git 2.30.0 or higher
+
+## Operating System
+- Windows 10/11, macOS 12+, or Linux (Ubuntu 20.04+, CentOS 8+)
+
+## Frontend Technologies
+- HTML5, CSS3
+- JavaScript (ES6+)
+- React 18.0.0 or higher
+- Bootstrap 5.2.0 or higher
+- Node.js 16.0.0 or higher
+- npm 8.0.0 or higher
+
+## Backend Technologies
+- Node.js 16.0.0 or higher
+- Express.js 4.18.0 or higher
+- MySQL 8.0 or higher / MongoDB 5.0 or higher
+
+## Web Server
+- Node.js built-in HTTP server or Nginx 1.20.0+ for production
+
+## Browser Support
+- Google Chrome (latest 2 versions)
+- Mozilla Firefox (latest 2 versions)
+- Microsoft Edge (latest 2 versions)
+- Safari (latest 2 versions)
+
+# Hardware Requirements
+
+## Server (Production)
+- Processor: Intel Core i5/AMD Ryzen 5 or higher
+- RAM: Minimum 8GB (16GB recommended)
+- Storage: Minimum 20GB SSD
+- Network: Reliable internet connection with minimum 10Mbps upload/download
+
+## Developer Workstation
+- Processor: Intel Core i5/AMD Ryzen 5 or higher
+- RAM: Minimum 8GB (16GB recommended for running multiple services)
+- Storage: Minimum 256GB SSD
+- Display: 1920 x 1080 resolution or higher
+- Network: Stable internet connection 

@@ -1,0 +1,9 @@
+<div class="form-group">
+    <label for="noticeImage">Image (Optional)</label>
+    <input type="file" id="noticeImage" name="image" accept="image/jpeg,image/png,image/gif,image/jpg,image/webp">
+    <small class="help-text">Supported formats: JPEG, PNG, GIF, WebP (Max: 5MB)</small>
+    <div id="currentImageContainer" style="display: none; margin-top: 10px;">
+        <p>Current Image:</p>
+        <img id="currentImage" src="" alt="Current Notice Image" style="max-width: 300px; max-height: 300px; border: 1px solid #ddd; border-radius: 4px;">
+    </div>
+</div> 

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelHub - Notices</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .notices-container {
+            margin-top: 20px;
+        }
+        
+        .notice-item {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .notice-header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .notice-title {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+        
+        .notice-date {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+        
+        .notice-content {
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .notice-image {
+            max-width: 100%;
+            margin-top: 15px;
+            border-radius: 4px;
+        }
+        
+        .no-notices {
+            background-color: #f8f8f8;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            color: #666;
+        }
+        
+        .loading-notices {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>HostelHub Notices</h1>
+            <div id="userInfo">
+                <span id="userName">Loading...</span>
+                <a href="/home.html" class="home-btn">Home</a>
+                <a href="/logout.html" class="logout-btn">Logout</a>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="welcome-card">
+                <h2>Notice Board</h2>
+                <p>View important announcements and notices from hostel administration.</p>
+            </div>
+            
+            <div id="noticesContainer" class="notices-container">
+                <div class="loading-notices">Loading notices...</div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/js/notices.js"></script>
+</body>
+</html> 

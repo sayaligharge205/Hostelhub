@@ -1,0 +1,22 @@
+{
+  "name": "hostelhub",
+  "version": "1.0.0",
+  "description": "A simple hostel management system",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "cookie": "^1.0.2",
+    "formidable": "^3.5.2",
+    "mysql2": "^3.6.0",
+    "nodemailer": "^6.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

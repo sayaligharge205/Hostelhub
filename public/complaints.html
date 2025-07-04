@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelHub - Complaints</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .complaints-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .complaint-form {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .complaint-history {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .complaint-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 5px;
+            background-color: #fff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .complaint-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .complaint-subject {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .complaint-date {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .complaint-status {
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-reviewing {
+            background-color: #cce5ff;
+            color: #004085;
+        }
+        
+        .status-resolved {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status-rejected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .complaint-description {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .complaint-response {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+            color: #333;
+        }
+        
+        .complaint-response-header {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .no-complaints {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+        
+        .btn-primary {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            background-color: #45a049;
+        }
+        
+        .back-btn {
+            display: block;
+            margin-bottom: 20px;
+            color: #4CAF50;
+            text-decoration: none;
+        }
+        
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Student Complaints</h1>
+            <div id="userInfo">
+                <span id="userName">Loading...</span>
+                <a href="/home.html" class="back-btn">Dashboard</a>
+                <a href="/logout.html" class="logout-btn">Logout</a>
+            </div>
+        </div>
+        
+        <div class="complaints-container">
+            <div class="complaint-form">
+                <h2>Submit a New Complaint</h2>
+                <form id="complaintForm">
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" rows="5" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn-primary">Submit Complaint</button>
+                    </div>
+                </form>
+                <div id="message"></div>
+            </div>
+            
+            <div class="complaint-history">
+                <h2>Your Complaint History</h2>
+                <div id="complaintsList">
+                    <div class="loading">Loading your complaints...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/js/complaints.js"></script>
+</body>
+</html> 
